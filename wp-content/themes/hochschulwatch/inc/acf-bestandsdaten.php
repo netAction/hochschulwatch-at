@@ -6,21 +6,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Vorhandene Kategorien im neuen Feld auch im Editor korrekt vorauswählen.
-add_filter( 'acf/load_value/key=field_61576dfa54db6', function ( $wert ) {
-	$alte_werte = array(
-		'Universität' => 'universitaet',
-		'Universitäten' => 'universitaet',
-		'Uniklinik' => 'uniklinik',
-		'Unikliniken' => 'uniklinik',
+function alte_hochschularten() {
+	return array(
+		'Universität' => 'oeffentliche_hochschule',
+		'Universitäten' => 'oeffentliche_hochschule',
+		'universitaet' => 'oeffentliche_hochschule',
+		'Uniklinik' => '',
+		'Unikliniken' => '',
+		'uniklinik' => '',
 		'Öffentliche Hochschule' => 'oeffentliche_hochschule',
 		'Fachhochschule' => 'fachhochschule',
 		'Pädagogische Hochschule' => 'paedagogische_hochschule',
-		'Privatuniversität' => 'privathochschule',
-		'Privathochschule' => 'privathochschule',
-		'Privathochschulen und Privatuniversitäten' => 'privathochschule',
+		'Privatuniversität' => 'privatuniversitaeten',
+		'Privatuniversitäten' => 'privatuniversitaeten',
+		'Privathochschule' => 'privathochschulen',
+		'Privathochschulen' => 'privathochschulen',
+		// Aus der bisherigen Sammelkategorie lässt sich der genaue Typ nicht ableiten.
+		'Privathochschulen und Privatuniversitäten' => '',
+		'privathochschule' => '',
 	);
-	return $alte_werte[ trim( (string) $wert ) ] ?? $wert;
+}
+
+// Vorhandene Kategorien im neuen Feld auch im Editor korrekt vorauswählen.
+add_filter( 'acf/load_value/key=field_61576dfa54db6', function ( $wert ) {
+	return alte_hochschularten()[ trim( (string) $wert ) ] ?? $wert;
 } );
 
 add_filter( 'acf/load_value/key=field_616c44cc48f9f', function ( $wert ) {

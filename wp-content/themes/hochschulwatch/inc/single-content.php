@@ -6,6 +6,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+add_action( 'generate_after_entry_title', static function () {
+	if ( ! is_user_logged_in()
+		|| ! is_singular( 'hochschulen' )
+		|| ! in_the_loop()
+		|| get_the_ID() !== get_queried_object_id() ) {
+		return;
+	}
+
+	$badge = redaktionsstatus_badge( get_the_ID() );
+	if ( $badge ) {
+		echo '<span class="screen-reader-text">Redaktionsstatus: </span>' . $badge;
+	}
+} );
+
 // Detailinformationen nur im Hauptinhalt der Einzelansicht ergänzen.
 add_filter( 'the_content', function ( $content ) {
 	if ( ! function_exists( 'get_field' )

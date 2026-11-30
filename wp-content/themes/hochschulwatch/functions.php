@@ -21,3 +21,4 @@ require_once __DIR__ . '/inc/format.php';
 require_once __DIR__ . '/inc/foerderungen.php';
 require_once __DIR__ . '/inc/single-content.php';
 require_once __DIR__ . '/inc/admin/foerderungen-pruefen.php';
+require_once __DIR__ . '/inc/admin/hochschulliste.php';

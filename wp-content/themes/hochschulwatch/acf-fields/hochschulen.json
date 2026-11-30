@@ -3,6 +3,20 @@
   "title": "Hochschulen",
   "fields": [
     {
+      "key": "field_hsw_redaktionsstatus",
+      "label": "Redaktionsstatus",
+      "name": "redaktionsstatus",
+      "type": "select",
+      "choices": {
+        "offen": "Offen",
+        "in_arbeit": "In Arbeit",
+        "zur_pruefung": "Zur Prüfung",
+        "abgeschlossen": "Abgeschlossen"
+      },
+      "default_value": "offen",
+      "return_format": "value"
+    },
+    {
       "key": "field_61576fbf54db8",
       "label": "Bundesland",
       "name": "bundesland",
@@ -64,9 +78,8 @@
         "oeffentliche_hochschule": "Öffentliche Hochschule",
         "fachhochschule": "Fachhochschule",
         "paedagogische_hochschule": "Pädagogische Hochschule",
-        "privathochschule": "Privathochschulen und Privatuniversitäten",
-        "universitaet": "Universität",
-        "uniklinik": "Uniklinik"
+        "privathochschulen": "Privathochschulen",
+        "privatuniversitaeten": "Privatuniversitäten"
       },
       "allow_null": 1,
       "other_choice": 0,
